@@ -2,7 +2,7 @@
 
 **SRTP 国家级创新项目**。从反应器的温度、流量和阀位出发，系统回答三个问题：当前窗口最像哪类故障，哪些测点偏离了正常动态，以及设备运行多久后会触发报警。
 
-[打开三案例交互演示](https://harryren-ship-it.github.io/industrial-diagnosis-agent/) · [下载离线演示 HTML](https://raw.githubusercontent.com/harryren-ship-it/industrial-diagnosis-agent/main/docs/index.html) · [查看数据来源与许可](DATA_SOURCES.md)
+[打开三案例交互演示](https://harryren-ship-it.github.io/industrial-diagnosis-agent/) · [下载离线演示 ZIP](https://github.com/harryren-ship-it/industrial-diagnosis-agent/releases/download/v1.0.0/industrial-diagnosis-demo.zip) · [查看数据来源与许可](DATA_SOURCES.md)
 
 ![交互诊断工作台，展示测试规模、过程轨迹、滑窗判断与变量偏离](assets/diagnosis-workbench.png)
 
@@ -14,7 +14,7 @@
 | 连续搅拌釜反应器（CSTR） | 从物料、能量衡算和执行器信号反解七路残差，独立跟踪传热、反应活性、执行器和温度仪表 | 完整仿真评测中，**246/246 个单故障事件检出**，首次报警延迟中位数 **3.02 分钟** |
 | 连续搅拌釜加热器（CSTH） | 比较冷却水流量、液位和温度的波动型特征与水平型特征，区分正常与仪表故障序列 | 在 1,800 条测试序列上，波动型特征的 ROC AUC 为 **0.9945**（归档），本次重新训练为 **0.9947** |
 
-交互演示支持在三个案例之间切换。在 TE 页面可以沿轨迹查看每个窗口的判断和变量偏离，在 CSTR 页面可以对齐报警与注入事件，在 CSTH 页面可以对照同一条信号的原始曲线、差分和统计特征。下载后的 `docs/index.html` 可直接用浏览器离线打开。
+交互演示支持在三个案例之间切换。在 TE 页面可以沿轨迹查看每个窗口的判断和变量偏离，在 CSTR 页面可以对齐报警与注入事件，在 CSTH 页面可以对照同一条信号的原始曲线、差分和统计特征。下载离线演示包并解压，双击 `index.html` 即可使用。仓库中的同一页面位于 `docs/index.html`。
 
 ## TE 的 98.54% 如何得到
 

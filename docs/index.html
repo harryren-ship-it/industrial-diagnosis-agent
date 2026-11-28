@@ -251,7 +251,7 @@ dialog{border:1px solid var(--line);border-radius:12px;padding:0;width:min(720px
   }
   $('#rail-scope').textContent=active==='te'?'21种状态 / 52个物理变量':active==='cstr'?'7路残差 / 6类故障':'3个变量 / 2组特征';
   $('#rail-title').textContent=active==='te'?'冻结模型 · 测试回放':active==='cstr'?'机理残差 · 长期监测':'外部数据 · 特征对照';
-  if(active!=='te')$('#breadcrumb').textContent=active==='cstr'?'CSTR 长期监测':'CSTH 特征对照';
+  $('#breadcrumb').textContent=active==='te'?$('#section-title').textContent:active==='cstr'?'CSTR 长期监测':'CSTH 特征对照';
   if(active==='cstr')renderCstr();if(active==='csth')renderCsth();
  }
  function plot(id,t,values,{cursor=null,threshold=null,color='#007b70',unit='',events=[],signedLog=false}={}){
