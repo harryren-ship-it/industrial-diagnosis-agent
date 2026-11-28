@@ -1,0 +1,260 @@
+{
+  "kind": "cstr_subset",
+  "generated_utc": "2026-10-12T15:24:46Z",
+  "source_dirs": [
+    "data/cstr_full"
+  ],
+  "n_trajectories": 9,
+  "n_normal": 4,
+  "n_fault": 5,
+  "n_multi_fault": 2,
+  "total_rows": 76320,
+  "total_hours": 1272.0,
+  "total_bytes": 23477565,
+  "truth_shipped_for": [
+    "mixed_s201",
+    "mixed_s202",
+    "mixed_s203",
+    "mixed_s301",
+    "mixed_s401"
+  ],
+  "online_input": "observations.csv ONLY",
+  "offline_only": [
+    "truth.csv",
+    "events.json",
+    "operating_plan.json",
+    "metadata.json"
+  ],
+  "reproduce_full": "python scripts/gen_cstr_data.py --outdir data/cstr_full --normal-seeds 101-120 --mixed-seeds 201-240 --multi2-seeds 301-340 --multi3-seeds 401-421",
+  "reproduce_quick": "python scripts/gen_cstr_data.py --quick",
+  "note": "精简子集只用于跑通链路（约 1 分钟）。课程报告里的检出率/误报率/延迟等数字出自 120 条轨迹的全量数据集，用 reproduce_full 一键重建。每条轨迹由 (scenario, seed) 唯一确定，模型改动前后数据可精确重放。",
+  "caveat": "本子集只有 4 条正常轨迹，标定/留出各 2 条，阈值标定的统计量远小于全量（全量 21 条正常）。因此在本子集上跑出的误报率会明显偏离报告中的 1.07 次/24h —— 这是样本量问题，不是算法问题。",
+  "trajectories": [
+    {
+      "name": "normal_s101",
+      "scenario": "normal",
+      "seed": 101,
+      "note": "正常 7 天 · 标定集",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json"
+      ],
+      "bytes": 2114152,
+      "n_rows": 10080,
+      "hours": 168.0,
+      "n_episodes": 0,
+      "is_multi_fault": false,
+      "truth_shipped": false,
+      "sha256": {
+        "observations.csv": "fdfe9b0ae717755799757d0c850f8a0e7d1e7d5f0a82adabb159d426bfd1439e",
+        "events.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "operating_plan.json": "05ae6ed1406f7d17e87ccbf6c068e3a0ac4b2e4d84aa96b73e345c7423bb58a2",
+        "metadata.json": "152a118a1aa572ab90cea5f6cad3312c852a61c3bb7a1572b4bf4df1f7528374"
+      }
+    },
+    {
+      "name": "normal_s102",
+      "scenario": "normal",
+      "seed": 102,
+      "note": "正常 7 天 · 标定集",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json"
+      ],
+      "bytes": 2115900,
+      "n_rows": 10080,
+      "hours": 168.0,
+      "n_episodes": 0,
+      "is_multi_fault": false,
+      "truth_shipped": false,
+      "sha256": {
+        "observations.csv": "2792d16366e7206e77c26042f0f54ec10c3ef49f5bcab1cac69bfc2a8a144783",
+        "events.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "operating_plan.json": "df900db57c6c86dd13278a8526c4849fefb5d6b5d9ce8390f336565f3b7ed8a5",
+        "metadata.json": "4be452147e39bb668f38cf1905eec6266ac4cf9a701cd82b0674724f5d7c8216"
+      }
+    },
+    {
+      "name": "normal_s103",
+      "scenario": "normal",
+      "seed": 103,
+      "note": "正常 7 天 · 留出集",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json"
+      ],
+      "bytes": 2110219,
+      "n_rows": 10080,
+      "hours": 168.0,
+      "n_episodes": 0,
+      "is_multi_fault": false,
+      "truth_shipped": false,
+      "sha256": {
+        "observations.csv": "284957cd812ca2351f4216b460791d4c49dbac794f6e8a81801779bd8f788aac",
+        "events.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "operating_plan.json": "aaa7ef70ed5c1efaaef6bf08ce66f59d90d87e23b60975a1f8ea04d8f91b4b9a",
+        "metadata.json": "deaa6271930131d2719ef7f3742eb3efb043dd9786612e4b54a4028046a0707b"
+      }
+    },
+    {
+      "name": "normal_s104",
+      "scenario": "normal",
+      "seed": 104,
+      "note": "正常 7 天 · 留出集",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json"
+      ],
+      "bytes": 2116466,
+      "n_rows": 10080,
+      "hours": 168.0,
+      "n_episodes": 0,
+      "is_multi_fault": false,
+      "truth_shipped": false,
+      "sha256": {
+        "observations.csv": "eaadb460d493a8020621bdc833df1d3d9a48c27233eeed5118c30ef006d7d1e0",
+        "events.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "operating_plan.json": "f249e72b338e5f7392b2c5b8af137273b19cc15b3364abd9b1390339eeb21fde",
+        "metadata.json": "ba2bc7eb6a306d8f74081df127c8c37044fdd4109d5ba73dc5d549a487016553"
+      }
+    },
+    {
+      "name": "mixed_s201",
+      "scenario": "mixed",
+      "seed": 201,
+      "note": "单故障混合 5 天 · 6 类故障各一次",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json",
+        "truth.csv"
+      ],
+      "bytes": 3013983,
+      "n_rows": 7200,
+      "hours": 120.0,
+      "n_episodes": 6,
+      "is_multi_fault": false,
+      "truth_shipped": true,
+      "sha256": {
+        "observations.csv": "2c01ee032564292756eeacdd60d27ceb3cc95bc1e3d9183bc9ee0d6c0be6021f",
+        "events.json": "e0ebb6fa4220db627c423150e878be34b1f15d45e57e57b0566d5e0064d65f03",
+        "operating_plan.json": "658daa6c10af990bafcf525ffe4ae34c713ee91537634afd1b3511bfc5b71374",
+        "metadata.json": "4f49bad6ab7cee192deddd8ba096ae41b225b1cd694470d3d07a6814c59abcb4",
+        "truth.csv": "833adeedd720474ca66b8132fb60a26b4fecbb541ad2e46d29418b06c7185057"
+      }
+    },
+    {
+      "name": "mixed_s202",
+      "scenario": "mixed",
+      "seed": 202,
+      "note": "单故障混合 5 天 · 6 类故障各一次",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json",
+        "truth.csv"
+      ],
+      "bytes": 3011469,
+      "n_rows": 7200,
+      "hours": 120.0,
+      "n_episodes": 6,
+      "is_multi_fault": false,
+      "truth_shipped": true,
+      "sha256": {
+        "observations.csv": "c4a44e7f6765dd2d12f179d40a62d4066cb9c5c3233c980a9d4f4d66711a1b28",
+        "events.json": "f4817ec40364bfd616276e286251357415f8c559e978cff0cec44778319c14a5",
+        "operating_plan.json": "f7e4c493da4a3d6fd91f182f4a80b83e4c731b32f5a8249764ecf7effa6b0061",
+        "metadata.json": "6ad2fe55d777be5990764ad5d11cc235d2ea90fe5835871f08981728b291c483",
+        "truth.csv": "adc20355a4301ea59809c3e63011643c3cd2d991a2bb153e7b38bfa0a81f93d5"
+      }
+    },
+    {
+      "name": "mixed_s203",
+      "scenario": "mixed",
+      "seed": 203,
+      "note": "单故障混合 5 天 · 6 类故障各一次",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json",
+        "truth.csv"
+      ],
+      "bytes": 3007625,
+      "n_rows": 7200,
+      "hours": 120.0,
+      "n_episodes": 6,
+      "is_multi_fault": false,
+      "truth_shipped": true,
+      "sha256": {
+        "observations.csv": "b66031a7744a68531fafc871fa5c5eb6dc54c80d5730046e9f36361330624a27",
+        "events.json": "256b883d54a78bea3992bdebb58e3ac2950935b1cc4a9b512056da674aba4d5e",
+        "operating_plan.json": "c2d60c292abfc9fbce18d8cdb9be7afceb31f5e29613d3756336755444f5de2c",
+        "metadata.json": "f7df5a01bce4e7121699febd102bf46700cc305ffd39531996af37be69a4cf44",
+        "truth.csv": "a7e00754036fd1e68eb7322d478582d9f09b254854b40d472351bbbbeeba8bf5"
+      }
+    },
+    {
+      "name": "mixed_s301",
+      "scenario": "multi2",
+      "seed": 301,
+      "note": "双故障叠加 5 天",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json",
+        "truth.csv"
+      ],
+      "bytes": 2980837,
+      "n_rows": 7200,
+      "hours": 120.0,
+      "n_episodes": 2,
+      "is_multi_fault": true,
+      "truth_shipped": true,
+      "sha256": {
+        "observations.csv": "c2eb45edbf96cbfb093c7c95be59db626fc8315cafb2d380ef6e984d51521d99",
+        "events.json": "2dfab4657ee4465cc05ec74700a9245e1d22ba0a61b97f4dfbce58ed09bb990f",
+        "operating_plan.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "metadata.json": "fda5250263abfaa5588599c922fb5d82d2656d408e7b057144f7d4508761af71",
+        "truth.csv": "85a898fa8636029762a4fb4d113f588b6378d05bc4381834539ba7805f2a920d"
+      }
+    },
+    {
+      "name": "mixed_s401",
+      "scenario": "multi3",
+      "seed": 401,
+      "note": "三故障叠加 5 天",
+      "files": [
+        "observations.csv",
+        "events.json",
+        "operating_plan.json",
+        "metadata.json",
+        "truth.csv"
+      ],
+      "bytes": 3006914,
+      "n_rows": 7200,
+      "hours": 120.0,
+      "n_episodes": 3,
+      "is_multi_fault": true,
+      "truth_shipped": true,
+      "sha256": {
+        "observations.csv": "313b4440ad4ec3f1c40c19ec79ea5a70c17ebb07e83677d558cedfc7e28e5afb",
+        "events.json": "d0377a0b373cf2b93ef8560481bd2aa972bffe6099987042c1885ad3c40e09c7",
+        "operating_plan.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "metadata.json": "fb58cbf82a6db3d6459a5de16ecf1ccfbc048314278ed4186b7070bc3f369b68",
+        "truth.csv": "ddc43204e138794b8f0acc71d838e43f447f033e3c1ea67fff3dedf467d896f9"
+      }
+    }
+  ]
+}

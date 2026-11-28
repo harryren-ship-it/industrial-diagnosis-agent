@@ -1,0 +1,40 @@
+[
+  {
+    "fault_id": 2,
+    "fault_type": "feed_actuator_loss",
+    "fault_name_cn": "进料执行器增益损失",
+    "start_min": 2102.5786714057995,
+    "end_min": 2342.5786714057995,
+    "ramp_min": 45.0,
+    "severity": 0.21929256155663335,
+    "severity_signed": 0.21929256155663335,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null,
+    "overlaps": [
+      {
+        "fault_type": "coolant_actuator_loss",
+        "overlap_min": 179.4793419514176
+      }
+    ],
+    "overlap_count": 1
+  },
+  {
+    "fault_id": 6,
+    "fault_type": "coolant_actuator_loss",
+    "fault_name_cn": "冷却剂执行器增益损失",
+    "start_min": 2163.099329454382,
+    "end_min": 2403.099329454382,
+    "ramp_min": 45.0,
+    "severity": 0.3699811548002225,
+    "severity_signed": 0.3699811548002225,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null,
+    "overlaps": [
+      {
+        "fault_type": "feed_actuator_loss",
+        "overlap_min": 179.4793419514176
+      }
+    ],
+    "overlap_count": 1
+  }
+]

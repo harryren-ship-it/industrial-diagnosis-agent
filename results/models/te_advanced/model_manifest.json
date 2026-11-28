@@ -1,0 +1,22 @@
+{
+  "contract_version": 6,
+  "input_contract": "te_physical_52_v1",
+  "feature_counts": {
+    "multirel": 2886,
+    "residual": 2258,
+    "hybrid": 4208
+  },
+  "window_size": 100,
+  "step_size": 50,
+  "recipe": {
+    "main_weight": 1.0,
+    "normal_weight": 2.0,
+    "weak_alpha": 0.0,
+    "pair_alpha": 0.0,
+    "ewma": 0.7
+  },
+  "profile": "residual",
+  "temporal_context": "100-point completed windows; optional EWMA uses only earlier completed windows, reset per run",
+  "decision_score_is_calibrated_probability": false,
+  "payload_sha256": "ec2f0cfaac5c4a1288e47aebfd64cc1776d0547712e6d7ae5f45d7782b9a3aa8"
+}

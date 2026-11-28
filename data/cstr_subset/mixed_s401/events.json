@@ -1,0 +1,71 @@
+[
+  {
+    "fault_id": 2,
+    "fault_type": "feed_actuator_loss",
+    "fault_name_cn": "进料执行器增益损失",
+    "start_min": 1885.4927576642417,
+    "end_min": 2125.4927576642417,
+    "ramp_min": 45.0,
+    "severity": 0.19256915058009652,
+    "severity_signed": 0.19256915058009652,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null,
+    "overlaps": [
+      {
+        "fault_type": "heat_transfer_loss",
+        "overlap_min": 107.01275472891007
+      },
+      {
+        "fault_type": "monitor_temperature_noise",
+        "overlap_min": 63.74260373350444
+      }
+    ],
+    "overlap_count": 2
+  },
+  {
+    "fault_id": 1,
+    "fault_type": "heat_transfer_loss",
+    "fault_name_cn": "传热退化（夹套结垢）",
+    "start_min": 2018.4800029353316,
+    "end_min": 2258.480002935332,
+    "ramp_min": 45.0,
+    "severity": 0.38771379913202236,
+    "severity_signed": 0.38771379913202236,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null,
+    "overlaps": [
+      {
+        "fault_type": "feed_actuator_loss",
+        "overlap_min": 107.01275472891007
+      },
+      {
+        "fault_type": "monitor_temperature_noise",
+        "overlap_min": 196.7298490045946
+      }
+    ],
+    "overlap_count": 2
+  },
+  {
+    "fault_id": 5,
+    "fault_type": "monitor_temperature_noise",
+    "fault_name_cn": "温度变送器高频噪声",
+    "start_min": 2061.7501539307373,
+    "end_min": 2301.7501539307373,
+    "ramp_min": 45.0,
+    "severity": 6.719305278290584,
+    "severity_signed": 6.719305278290584,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": "monitor_only_not_control",
+    "overlaps": [
+      {
+        "fault_type": "feed_actuator_loss",
+        "overlap_min": 63.74260373350444
+      },
+      {
+        "fault_type": "heat_transfer_loss",
+        "overlap_min": 196.7298490045946
+      }
+    ],
+    "overlap_count": 2
+  }
+]

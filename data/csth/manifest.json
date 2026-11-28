@@ -1,0 +1,169 @@
+{
+  "dataset": "CSTH (Continuous Stirred Tank Heater simulated benchmark)",
+  "citation": "Yousef, I., Shah, S. L., & Gopaluni, R. B. (2025). The CSTH Dataset [Data set]. UBC Dataverse. https://doi.org/10.5683/SP3/8FXNGM",
+  "underlying_model": "Thornhill, N. F., Patwardhan, S. C., & Shah, S. L. (2008). A continuous stirred tank heater simulation model with applications. Journal of Process Control, 18(3), 347-360.",
+  "license": "CC BY-NC 4.0 (Attribution-NonCommercial)",
+  "license_note": "本数据集仅可用于课程/科研等非商业用途；使用与再分发必须保留上述署名与许可说明。",
+  "generated_at": "2026-10-12T23:06:06+08:00",
+  "generated_by": "scripts/prepare_csth.py",
+  "seed": 20261201,
+  "n_per_class": 1500,
+  "sampling": "per-split per-class stratified random sampling (numpy default_rng)",
+  "variables": {
+    "en": [
+      "cooling_water_flow",
+      "tank_level",
+      "temperature"
+    ],
+    "cn": {
+      "cooling_water_flow": "冷却水流量",
+      "tank_level": "罐液位",
+      "temperature": "温度"
+    }
+  },
+  "seq_len": 200,
+  "n_vars": 3,
+  "value_range_note": "三个变量均已归一化到 [0,1]（实测 min=0.000 / max=1.000），无需再标准化。",
+  "label_semantics": {
+    "0": "normal",
+    "1": "fault"
+  },
+  "splits": {
+    "train": {
+      "n_original": 6300,
+      "n_sampled": 3000,
+      "pos": 1500,
+      "neg": 1500,
+      "keep_ratio": 0.47619047619047616,
+      "seed_used": 20261201
+    },
+    "val": {
+      "n_original": 900,
+      "n_sampled": 900,
+      "pos": 448,
+      "neg": 452,
+      "keep_ratio": 1.0,
+      "seed_used": 20262201
+    },
+    "test": {
+      "n_original": 1800,
+      "n_sampled": 1800,
+      "pos": 903,
+      "neg": 897,
+      "keep_ratio": 1.0,
+      "seed_used": 20263201
+    }
+  },
+  "totals": {
+    "n_original": 9000,
+    "n_sampled": 5700,
+    "pos_sampled": 2851,
+    "neg_sampled": 2849
+  },
+  "source_files": {
+    "train": {
+      "file": "data/csth/raw/train.pt",
+      "bytes": 15171788,
+      "sha256": "25cd483c3107ffac44d65df0d7bf5fd8e578778489a52d5649772898276300bb",
+      "raw_storages": {
+        "0": 15120000,
+        "1": 50400
+      },
+      "n": 6300,
+      "shape": [
+        6300,
+        200,
+        3
+      ],
+      "dtype": "float32",
+      "pos": 3149,
+      "neg": 3151
+    },
+    "val": {
+      "file": "data/csth/raw/val.pt",
+      "bytes": 2168576,
+      "sha256": "4f350ed2a08a2af30789cd8f303bf07098c14c55b9854660f889aa0ffc01c7da",
+      "raw_storages": {
+        "0": 2160000,
+        "1": 7200
+      },
+      "n": 900,
+      "shape": [
+        900,
+        200,
+        3
+      ],
+      "dtype": "float32",
+      "pos": 448,
+      "neg": 452
+    },
+    "test": {
+      "file": "data/csth/raw/test.pt",
+      "bytes": 4335750,
+      "sha256": "cb3a3334d2ad420460327c1dfba57d214017caee73244d1c52f8fea36f5c628e",
+      "raw_storages": {
+        "0": 4320000,
+        "1": 14400
+      },
+      "n": 1800,
+      "shape": [
+        1800,
+        200,
+        3
+      ],
+      "dtype": "float32",
+      "pos": 903,
+      "neg": 897
+    }
+  },
+  "output": {
+    "file": "csth_subset.npz",
+    "bytes": 10620430,
+    "arrays": {
+      "X_train": [
+        3000,
+        200,
+        3
+      ],
+      "Y_train": [
+        3000
+      ],
+      "X_val": [
+        900,
+        200,
+        3
+      ],
+      "Y_val": [
+        900
+      ],
+      "X_test": [
+        1800,
+        200,
+        3
+      ],
+      "Y_test": [
+        1800
+      ]
+    }
+  },
+  "size_budget_bytes": 12582912,
+  "size_note": "子集为分层抽样结果，指标与全量略有差异；全量（9000 条，验证集定阈值）参考值见 data/csth/README.md。",
+  "reference_full_metrics": {
+    "note": "全量 9000 条（train 6300 / val 900 / test 1800）、验证集定阈值、XGBoost n_estimators=400 max_depth=4 lr=0.06 的参考值（来自参考实现）。",
+    "volatility": {
+      "accuracy": 0.9644,
+      "auc": 0.9967,
+      "recall": 0.9823,
+      "precision": 0.9487,
+      "false_alarm_rate": 0.0535
+    },
+    "level": {
+      "accuracy": 0.7883,
+      "auc": 0.9367,
+      "recall": 0.6202,
+      "precision": 0.9365,
+      "false_alarm_rate": 0.0424
+    }
+  },
+  "scope_note": "CSTH 每条序列仅 200 个采样点（采样 1 s → 200 秒）、只有正常/故障二分类标签、无故障类型、无故障发生时刻。因此该数据集只能用于验证「波动型统计量对仪表类故障的敏感性」，无法验证长期监测、故障定位、紧急分级与首次报警延迟。"
+}

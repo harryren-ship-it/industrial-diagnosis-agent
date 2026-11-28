@@ -1,0 +1,150 @@
+# =============================================================================
+# 《基于多源工业大数据的化工过程故障诊断与长期监测预警系统》统一配置
+# -----------------------------------------------------------------------------
+# 所有可调参数集中在此文件；代码里不写死任何实验参数。
+# 相对路径一律相对本文件所在的项目根目录。
+# =============================================================================
+
+project:
+  name: 基于多源工业大数据的化工过程故障诊断与长期监测预警系统
+  short_name: 化工过程故障诊断与长期监测预警
+  seed: 20261201              # 全局随机种子（划分、抽样）
+
+paths:
+  data: data                  # 数据集根目录
+  models: results/models      # 训练产物（分类器 / 基准特征库），实际落盘位置就在 results/models
+  results: results            # 指标 JSON、报警清单
+  figures: results/figures    # 全部图表
+  cstr_monitor: results/cstr_monitor   # 案例二的权威结果目录
+  te_agent: outputs/te_agent  # 正确物理52变量参照下的诊断报告
+  csth: results/csth                   # 案例三的权威结果目录
+  report: report              # 课程报告
+  ppt: ppt                    # 汇报 PPT
+
+# =============================================================================
+# 案例一：田纳西-伊斯曼过程（TE）多类故障诊断
+#   数据来源：Rieth et al. (2017), Harvard Dataverse, doi:10.7910/DVN/6C3JR1
+# =============================================================================
+te:
+  dataset_dir: data/te_rieth
+  window_size: 100            # 滑动窗口长度（采样点，3 min）
+  step_size: 50               # 窗口步长（150 min），50% 重叠
+  top_k_variables: 10         # 异常变量排序取前 K
+  shift_z_threshold: 1.0      # 水平偏移判定阈值（σ）
+  trend_ratio_threshold: 0.3  # 走向判定阈值（半窗净变化 / 窗口自身标准差）
+
+  # 标签口径：Rieth 每条序列开头 160 点（8 h）为正常工况，故障在该点引入
+  onset:
+    normal: 0
+    fault: 160
+
+  # 训练/测试划分：Rieth 每类 25 条训练 run + 5 条独立测试 run（随机种子互不重叠）
+  train_runs_per_class: 25
+  test_runs_per_class: 5
+
+  xgb:
+    n_estimators: 400
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.9
+    colsample_bytree: 0.8
+    min_child_weight: 2
+    reg_lambda: 1.0
+    objective: multi:softprob
+    tree_method: hist
+
+  confidence_threshold: 0.7   # 低于该置信度标记为"需人工复核"
+
+# =============================================================================
+# 案例二：CSTR 机理残差长期监测
+#   机理模型：多项式连续搅拌釜反应器
+#   在线输入只有 observations.csv；truth/events/metadata 仅用于离线评分
+# =============================================================================
+cstr:
+  model_dir: code/simulator
+
+  # ---- 通道扫描 ----
+  window: 60                  # 反解窗口长度（采样点，60 min）
+  step: 5                     # 窗口步长（5 min）
+  head_min: 300               # 只用每条轨迹自己前 300 min 估尺度（必须避开工况切换）
+  base_win_min: 1440          # 因果滚动基线长度（24 h）
+  min_hist: 36                # 基线最少历史点数
+
+  # ---- 阈值标定 ----
+  provisional_thr: 15.0       # 临时阈值（先冻结基线语义再反解）
+  target_fa: 1.0              # 目标误报率（次 / 24 h）
+  target_fa_grid: [0.25, 0.5, 1.0, 2.0, 4.0]
+  calib_seed: 20260929        # 正常轨迹切分标定/留出集的固定种子
+  calib_frac: 0.5
+
+  # ---- 报警事件合并 ----
+  gap_merge: 25               # 相邻**报警点**间隔 > 25 min 才算两次事件
+  min_len: 3                  # 短于 3 个报警点的段丢弃
+
+  # ---- 报警状态机（ISA-18.2 轻量实现；enabled=false 时退化为"阈值即报警"）----
+  # 打开后会改变误报/检出数字，因此默认关闭，保证与基线结果可比；
+  # 作为"改进项"单独跑一次对照，见 results/cstr_monitor_state_machine.json
+  state_machine:
+    enabled: false
+    hysteresis: 0.8           # 进入线 1.0，退出线 0.8，抑制阈值附近抖动
+    clear_consecutive: 3      # 连续 3 点回落才清警
+    suppression_min: 15       # 清警后 15 min 内不再报同一通道
+
+  bias_k_coef: -0.9296        # 测量偏置 eta_gap → 开尔文 的换算系数
+
+  # ---- 数据生成 ----
+  normal_seeds: "101-120"     # 正常轨迹种子区间（完整数据集）
+  mixed_seeds: "201-240"      # 混合故障轨迹种子区间
+  multi2_seeds: "301-340"     # 双故障叠加轨迹种子区间
+  multi3_seeds: "401-420"     # 三故障叠加轨迹种子区间
+  normal_days: 7
+  mixed_days: 5
+
+# =============================================================================
+# 案例三：CSTH 外部公开数据集交叉验证（验证波动型统计量的敏感性）
+#   数据来源：Yousef, Shah & Gopaluni (2025), UBC Dataverse, doi:10.5683/SP3/8FXNGM
+#   协议：CC BY-NC 4.0 —— 仅限课程/科研非商业用途，需保留署名
+# =============================================================================
+csth:
+  data_dir: data/csth
+  n_features: 18              # 每类统计量各 18 个（波动型 A / 水平型 B）
+  subset_per_class: 1500      # 随包精简子集的每类上限（0 = 用全量，约 23 MB）
+  xgb:
+    n_estimators: 300
+    max_depth: 5
+    learning_rate: 0.1
+    subsample: 0.9
+    colsample_bytree: 0.8
+  # 与参考实现严格对齐时用这组超参（results 里会同时给出两栏）
+  xgb_full_ref:
+    n_estimators: 400
+    max_depth: 4
+    learning_rate: 0.06
+    subsample: 0.85
+    colsample_bytree: 0.85
+  target_fa: 0.05             # 阈值按验证集正常样本误报率定，再上测试集
+
+# =============================================================================
+# 自然语言诊断报告（可选增强；不可用时自动降级为规则摘要，不阻断主流程）
+# =============================================================================
+llm:
+  enabled: true
+  provider: local             # local = 全程本地小模型（不触网）
+  kind: ollama
+  native_url: http://127.0.0.1:11434
+  model: qwen3.5:9b-q4_K_M
+  num_ctx: 4096
+  temperature: 0.2
+  max_tokens: 700
+  timeout: 180
+  disable_thinking: true
+  keep_alive: 30m
+
+# =============================================================================
+# 绘图
+# =============================================================================
+viz:
+  dpi: 150
+  format: png
+  style: seaborn-v0_8-whitegrid
+  font_candidates: ["Microsoft YaHei", "SimHei", "DejaVu Sans"]

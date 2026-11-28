@@ -1,0 +1,68 @@
+{
+  "config": {
+    "days": 5.0,
+    "scenario": "mixed",
+    "seed": 301,
+    "sample_min": 1.0,
+    "internal_step_min": 0.1,
+    "warmup_min": 240.0,
+    "plant_jitter": 0.03
+  },
+  "rows": 7200,
+  "simulated_hours": 120.0,
+  "plant_scales_evaluation_only": {
+    "activity": 1.0131279724867364,
+    "UA": 1.0278399329589318
+  },
+  "state_ranges": {
+    "CA": [
+      0.400686718183885,
+      0.5838024394574213
+    ],
+    "CB": [
+      0.4223282891093322,
+      0.6604207727481386
+    ],
+    "T": [
+      348.4229277277122,
+      351.07996998873705
+    ],
+    "Tj": [
+      336.4208023727956,
+      342.8600657418444
+    ],
+    "F": [
+      6.245659507546938,
+      11.999999999999991
+    ],
+    "Fc": [
+      5.996983976765282,
+      19.56036168109379
+    ],
+    "I": [
+      -16.585552775502876,
+      47.33587514118447
+    ]
+  },
+  "fault_episodes": 2,
+  "authorized_recipe_changes": 13,
+  "control_saturation_fraction": 0.0,
+  "nominal_operating_temperature_domain_K": [
+    335,
+    365
+  ],
+  "interpretation": "Synthetic CSTR test system; not TE, not real industrial validation.",
+  "online_input": "observations.csv ONLY",
+  "integration": "RK4; sampled exogenous inputs held constant between observation ticks",
+  "temperature_fault_scope": "Monitoring sensor only; independent ideal feedback sensor.",
+  "recovery_guard": "Fixed 90 min evaluation exclusion, not an inferred physical recovery time.",
+  "generator": "code/dataio/cstr.py::generate_multi（扩展 poly_cstr.py，未修改原文件）",
+  "multi_fault": {
+    "requested_n_faults": 2,
+    "episodes_with_overlap": 2,
+    "max_simultaneous": 2,
+    "minutes_with_2plus_faults": 179,
+    "monitor_faults_per_moment_max": 0,
+    "fault_id_is_bitmask": true
+  }
+}

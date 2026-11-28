@@ -1,0 +1,59 @@
+{
+  "config": {
+    "days": 7.0,
+    "scenario": "normal",
+    "seed": 104,
+    "sample_min": 1.0,
+    "internal_step_min": 0.1,
+    "warmup_min": 240.0,
+    "plant_jitter": 0.03
+  },
+  "rows": 10080,
+  "simulated_hours": 168.0,
+  "plant_scales_evaluation_only": {
+    "activity": 1.0220846910244386,
+    "UA": 0.9974949539244422
+  },
+  "state_ranges": {
+    "CA": [
+      0.4048492915736909,
+      0.5822900017790581
+    ],
+    "CB": [
+      0.4234368420387047,
+      0.6039181426711241
+    ],
+    "T": [
+      348.5280754842559,
+      351.34051532579747
+    ],
+    "Tj": [
+      335.9711737130734,
+      343.383084402429
+    ],
+    "F": [
+      8.000000000000009,
+      11.999999999999991
+    ],
+    "Fc": [
+      5.668896577422685,
+      21.240588654869885
+    ],
+    "I": [
+      -21.48041162887147,
+      55.79725667531818
+    ]
+  },
+  "fault_episodes": 0,
+  "authorized_recipe_changes": 18,
+  "control_saturation_fraction": 0.0,
+  "nominal_operating_temperature_domain_K": [
+    335,
+    365
+  ],
+  "interpretation": "Synthetic CSTR test system; not TE, not real industrial validation.",
+  "online_input": "observations.csv ONLY; do not give truth/events/metadata to the agent",
+  "integration": "RK4; sampled exogenous inputs held constant between observation ticks",
+  "temperature_fault_scope": "Monitoring sensor only; independent ideal feedback sensor.",
+  "recovery_guard": "Fixed 90 min evaluation exclusion, not an inferred physical recovery time."
+}

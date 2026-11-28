@@ -1,0 +1,62 @@
+[
+  {
+    "fault_id": 6,
+    "fault_type": "coolant_actuator_loss",
+    "start_min": 801.7426480580668,
+    "end_min": 1041.7426480580668,
+    "ramp_min": 45.0,
+    "severity": 0.33919610477009715,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null
+  },
+  {
+    "fault_id": 4,
+    "fault_type": "monitor_temperature_bias",
+    "start_min": 1869.3354916611934,
+    "end_min": 2109.3354916611934,
+    "ramp_min": 45.0,
+    "severity": 2.1343008348321275,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": "monitor_only_not_control"
+  },
+  {
+    "fault_id": 1,
+    "fault_type": "heat_transfer_loss",
+    "start_min": 3039.099406877202,
+    "end_min": 3279.099406877202,
+    "ramp_min": 45.0,
+    "severity": 0.35873351263547315,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null
+  },
+  {
+    "fault_id": 5,
+    "fault_type": "monitor_temperature_noise",
+    "start_min": 4062.4120417135664,
+    "end_min": 4302.412041713566,
+    "ramp_min": 45.0,
+    "severity": 5.72862265484963,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": "monitor_only_not_control"
+  },
+  {
+    "fault_id": 3,
+    "fault_type": "activity_loss",
+    "start_min": 5104.758594034258,
+    "end_min": 5344.758594034258,
+    "ramp_min": 45.0,
+    "severity": 0.28268374235068583,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null
+  },
+  {
+    "fault_id": 2,
+    "fault_type": "feed_actuator_loss",
+    "start_min": 6227.1034384979675,
+    "end_min": 6467.1034384979675,
+    "ramp_min": 45.0,
+    "severity": 0.26016016780183837,
+    "recovery_guard_min": 90,
+    "temperature_sensor_scope": null
+  }
+]
